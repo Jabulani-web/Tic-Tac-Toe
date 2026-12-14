@@ -1,0 +1,270 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+/* ---------------------------------- tokens --------------------------------- */
+
+:root {
+  --font-display: "Space Grotesk", "DM Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  color-scheme: dark;
+
+  --bg: #05070c;
+  --bg-2: #090d16;
+  --chrome: rgba(5, 7, 12, 0.72);
+  --panel: rgba(13, 19, 32, 0.58);
+  --panel-strong: #0b101b;
+  --panel-soft: rgba(255, 255, 255, 0.035);
+
+  --line: rgba(146, 178, 255, 0.1);
+  --line-strong: rgba(146, 178, 255, 0.2);
+
+  --text: #eaf1ff;
+  --muted: #8ea0bd;
+  --faint: #5d6d8a;
+
+  --x: #5eead4;
+  --x-glow: rgba(94, 234, 212, 0.5);
+  --x-soft: rgba(94, 234, 212, 0.12);
+
+  --o: #fbbf24;
+  --o-glow: rgba(251, 191, 36, 0.45);
+  --o-soft: rgba(251, 191, 36, 0.12);
+
+  --t: #fb7185;
+  --t-glow: rgba(251, 113, 133, 0.45);
+  --t-soft: rgba(251, 113, 133, 0.12);
+
+  --s: #a3e635;
+  --s-glow: rgba(163, 230, 53, 0.42);
+  --s-soft: rgba(163, 230, 53, 0.11);
+
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.14);
+
+  --orb-a: rgba(45, 212, 191, 0.2);
+  --orb-b: rgba(251, 191, 36, 0.12);
+
+  --cell-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  --cell-bg-hover: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(94, 234, 212, 0.08));
+
+  --shadow-1: 0 24px 60px rgba(2, 6, 14, 0.5);
+  --scrim: rgba(3, 5, 10, 0.72);
+
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f3f1e9;
+  --bg-2: #fbfaf6;
+  --chrome: rgba(243, 241, 233, 0.78);
+  --panel: rgba(255, 255, 255, 0.78);
+  --panel-strong: #ffffff;
+  --panel-soft: rgba(19, 27, 45, 0.04);
+
+  --line: rgba(19, 27, 45, 0.1);
+  --line-strong: rgba(19, 27, 45, 0.2);
+
+  --text: #101a2c;
+  --muted: #55647c;
+  --faint: #7d89a0;
+
+  --x: #0d9488;
+  --x-glow: rgba(13, 148, 136, 0.35);
+  --x-soft: rgba(13, 148, 136, 0.1);
+
+  --o: #c47f10;
+  --o-glow: rgba(196, 127, 16, 0.3);
+  --o-soft: rgba(208, 143, 24, 0.12);
+
+  --t: #e11d48;
+  --t-glow: rgba(225, 29, 72, 0.3);
+  --t-soft: rgba(225, 29, 72, 0.09);
+
+  --s: #65a30d;
+  --s-glow: rgba(101, 163, 13, 0.3);
+  --s-soft: rgba(101, 163, 13, 0.1);
+
+  --danger: #e11d48;
+  --danger-soft: rgba(225, 29, 72, 0.1);
+
+  --orb-a: rgba(13, 148, 136, 0.16);
+  --orb-b: rgba(208, 143, 24, 0.14);
+
+  --cell-bg: linear-gradient(160deg, #ffffff, #f6f4ee);
+  --cell-bg-hover: linear-gradient(160deg, #ffffff, rgba(13, 148, 136, 0.08));
+
+  --shadow-1: 0 24px 60px rgba(20, 28, 48, 0.12);
+  --scrim: rgba(20, 26, 40, 0.45);
+}
+
+/* ----------------------------------- base ---------------------------------- */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+input {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--x);
+  color: #04110e;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--x);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* --------------------------------- keyframes -------------------------------- */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.94);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, -18px, 0);
+  }
+  to {
+    transform: translate3d(24px, 18px, 0);
+  }
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(-30vh);
+  }
+  to {
+    transform: translateY(130vh);
+  }
+}
+
+@keyframes log-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+
+/* Reduced-motion honouring: kill animation durations globally. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-motion="off"] *,
+[data-motion="off"] *::before,
+[data-motion="off"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
