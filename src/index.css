@@ -118,6 +118,9 @@ html {
 body {
   min-width: 320px;
   min-height: 100vh;
+  /* Decorative hero orbits rotate past the viewport edge; clip that overflow
+     so phones cannot pan the page sideways. */
+  overflow-x: clip;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
@@ -185,6 +188,10 @@ input:focus-visible {
   from {
     opacity: 0;
     transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
